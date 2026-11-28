@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首頁｜iPEST 貓頭鷹滅蟲 - 香港專業滅蟲、Sentricon® 白蟻防治及商業蟲害管理</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 引入 Google Fonts: Inter & Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* 分頁切換過渡動畫 */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col selection:bg-emerald-700 selection:text-white">
+
+    <!-- 頂部聯絡資訊欄 -->
+    <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-900">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>成立於 2018 年 · 香港註冊專業蟲控團隊</span>
+                </span>
+                <span class="hidden md:inline text-emerald-700">|</span>
+                <span class="hidden md:flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Sentricon® 官方認證白蟻防治服務商</span>
+                </span>
+            </div>
+            <div class="flex items-center space-x-4 font-medium">
+                <a href="tel:39559788" class="hover:text-amber-300 transition flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>熱線: +852 3955 9788</span>
+                </a>
+                <a href="https://wa.me/85263018659" target="_blank" rel="noreferrer" class="hover:text-amber-300 transition flex items-center gap-1">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>WhatsApp: 6301 8659</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主導航欄 -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- 品牌標誌 (貓頭鷹盾牌 SVG) -->
+            <button onclick="navigateTo('home')" class="flex items-center space-x-3 text-left group focus:outline-none">
+                <svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 transition-transform duration-300 group-hover:scale-105 shadow-md rounded-2xl" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="16" class="fill-emerald-900" />
+                    <path d="M32 10L50 18V32C50 43.5 42.3 52.8 32 56C21.7 52.8 14 43.5 14 32V18L32 10Z" class="fill-emerald-800 stroke-amber-400" stroke-width="2.5" />
+                    <path d="M21 22L26 26L22 29L21 22Z" class="fill-amber-400" />
+                    <path d="M43 22L38 26L42 29L43 22Z" class="fill-amber-400" />
+                    <circle cx="26.5" cy="31" r="5.5" class="fill-white" />
+                    <circle cx="37.5" cy="31" r="5.5" class="fill-white" />
+                    <circle cx="26.5" cy="31" r="2.5" class="fill-slate-900" />
+                    <circle cx="37.5" cy="31" r="2.5" class="fill-slate-900" />
+                    <circle cx="27.5" cy="30" r="1" class="fill-white" />
+                    <circle cx="38.5" cy="30" r="1" class="fill-white" />
+                    <path d="M32 34L29.5 38.5L32 41L34.5 38.5L32 34Z" class="fill-amber-400" />
+                </svg>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl font-extrabold tracking-tight text-emerald-950">
+                            iPEST <span class="text-emerald-700">貓頭鷹滅蟲</span>
+                        </span>
+                    </div>
+                    <p class="text-[11px] font-medium text-slate-500 tracking-wide">
+                        HONG KONG PROFESSIONAL PEST MANAGEMENT
+                    </p>
+                </div>
+            </button>
+
+            <!-- 桌面版導航選單 -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" id="desktop-nav">
+                <button onclick="navigateTo('home')" data-tab="home" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-900 text-white shadow-sm">首頁總覽</button>
+                <button onclick="navigateTo('services')" data-tab="services" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-emerald-900 hover:bg-emerald-50">滅蟲及白蟻服務</button>
+                <button onclick="navigateTo('about')" data-tab="about" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-emerald-900 hover:bg-emerald-50">關於貓頭鷹 · 社區關愛</button>
+                <button onclick="navigateTo('contact')" data-tab="contact" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-emerald-900 hover:bg-emerald-50">聯絡及免費報價</button>
+            </nav>
+
+            <!-- 桌面版 CTA 按鈕 -->
+            <div class="hidden md:flex items-center space-x-3">
+                <button onclick="navigateTo('contact')" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-emerald-950 font-bold px-5 py-2.5 rounded-xl text-sm shadow-sm transition flex items-center gap-2">
+                    <span>立即查詢報價</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- 手機版漢堡按鈕 -->
+            <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100" aria-label="開啟選單">
+                <i data-lucide="menu" id="icon-menu" class="w-6 h-6"></i>
+                <i data-lucide="x" id="icon-close" class="w-6 h-6 hidden"></i>
+            </button>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <button onclick="navigateTo('home')" data-tab="home" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition bg-emerald-900 text-white">首頁總覽</button>
+            <button onclick="navigateTo('services')" data-tab="services" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition text-slate-700 hover:bg-emerald-50">滅蟲及白蟻防治服務</button>
+            <button onclick="navigateTo('about')" data-tab="about" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition text-slate-700 hover:bg-emerald-50">關於我們與社區關愛</button>
+            <button onclick="navigateTo('contact')" data-tab="contact" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition text-slate-700 hover:bg-emerald-50">聯絡我們 / 免費報價</button>
+            <div class="pt-2 grid grid-cols-2 gap-2">
+                <a href="tel:39559788" class="flex items-center justify-center gap-2 bg-slate-100 text-slate-800 py-3 rounded-xl text-sm font-bold">
+                    <i data-lucide="phone" class="w-4 h-4 text-emerald-700"></i> 致電查詢
+                </a>
+                <a href="https://wa.me/85263018659" target="_blank" rel="noreferrer" class="flex items-center justify-center gap-2 bg-emerald-600 text-white py-3 rounded-xl text-sm font-bold">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-grow">
+
+        <!-- ==================== 分頁 1：首頁總覽 ==================== -->
+        <div id="tab-home" class="tab-panel">
+            <!-- HERO 視覺主區塊 -->
+            <section class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white overflow-hidden">
+                <div class="absolute inset-0 opacity-20 pointer-events-none">
+                    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400 blur-3xl"></div>
+                    <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-emerald-500 blur-3xl"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- 左側品牌價值主張 -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-amber-300">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>扎根香港 2018 · 服務頂尖物管與千家萬戶</span>
+                            </div>
+
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                                無蟲家園，<br />
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300">
+                                    專業守護每吋空間
+                                </span>
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
+                                <strong>iPEST 貓頭鷹滅蟲</strong> 嚴選歐美大廠進口、經香港漁農署註冊之環保低毒除害劑，提供白蟻防治 (Sentricon®)、床蝨、曱甴、老鼠及商業蟲害管理，為住宅、學校、酒店、餐廳及老人院打造安全安心的潔淨環境。
+                            </p>
+
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button onclick="navigateTo('contact')" class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-emerald-950 font-extrabold px-7 py-4 rounded-2xl text-base shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                                    <span>免費上門/線上評估報價</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+                                <button onclick="navigateTo('services')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold px-6 py-4 rounded-2xl text-base transition">
+                                    瀏覽專業蟲控方案
+                                </button>
+                            </div>
+
+                            <!-- 信任數據指標 -->
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-amber-400">2018</p>
+                                    <p class="text-xs text-emerald-200 mt-0.5">扎根香港創辦年份</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+                                    <p class="text-xs text-emerald-200 mt-0.5">漁農署註冊安全藥劑</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-emerald-300">Sentricon®</p>
+                                    <p class="text-xs text-emerald-200 mt-0.5">全球第一白蟻認證</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右側 1 分鐘快速報價表單卡片 -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-emerald-900/10">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                                            特快響應 · 透明收費
+                                        </span>
+                                        <h2 class="text-xl font-extrabold text-slate-900 mt-2">
+                                            1 分鐘獲取初步滅蟲建議
+                                        </h2>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                        <i data-lucide="bug" class="w-6 h-6"></i>
+                                    </div>
+                                </div>
+
+                                <!-- 成功提交訊息 -->
+                                <div id="hero-quote-success" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center space-y-3 my-4">
+                                    <i data-lucide="check-circle-2" class="w-12 h-12 text-emerald-600 mx-auto"></i>
+                                    <h3 class="font-bold text-lg text-emerald-950">已收到您的查詢！</h3>
+                                    <p class="text-sm text-emerald-800">
+                                        我們的專業蟲控顧問將於辦公時間內盡快致電或透過 WhatsApp 與您聯絡。緊急情況歡迎直接致電 +852 3955 9788。
+                                    </p>
+                                </div>
+
+                                <!-- 表單本體 -->
+                                <form id="hero-quote-form" onsubmit="handleFormSubmit(event, 'hero-quote-form', 'hero-quote-success')" class="space-y-3.5">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">場所類型</label>
+                                        <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                            <option>住宅 / 村屋 / 別墅</option>
+                                            <option>餐廳食肆 / 食品工場</option>
+                                            <option>物業管理 / 商廈 / 貨倉</option>
+                                            <option>學校 / 幼稚園 / 學生宿舍</option>
+                                            <option>老人院舍 / 診所 / 酒店</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">主要蟲害問題</label>
+                                            <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                                <option>白蟻防治 (Sentricon®)</option>
+                                                <option>床蝨 (木蝨) 滅治</option>
+                                                <option>曱甴 (蟑螂) 根治</option>
+                                                <option>老鼠防治及防鼠工程</option>
+                                                <option>蚊患 / 螞蟻 / 其他蟲害</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">約略面積</label>
+                                            <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                                <option>500 呎以下</option>
+                                                <option selected>500 - 1,000 呎</option>
+                                                <option>1,000 - 3,000 呎</option>
+                                                <option>3,000 呎以上 (商業/全幢)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">聯絡人姓名 *</label>
+                                            <input type="text" required placeholder="陳先生 / 李小姐" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">聯絡電話 / WhatsApp *</label>
+                                            <input type="tel" required placeholder="例如：9123 4567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2 mt-2">
+                                        <i data-lucide="send" class="w-4 h-4 text-amber-400"></i>
+                                        <span>立即提交獲取免費報價</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 信任合作夥伴與認證橫幅 -->
+            <section class="bg-white border-b border-slate-200 py-8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-5">
+                        深受香港知名物業管理集團、學校、社福機構及餐飲企業信賴
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 items-center justify-items-center text-slate-600">
+                        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-100 w-full justify-center">
+                            <i data-lucide="building-2" class="w-5 h-5 text-emerald-700"></i>
+                            <span class="font-bold text-xs sm:text-sm">JLL 仲量聯行合作夥伴</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-100 w-full justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-700"></i>
+                            <span class="font-bold text-xs sm:text-sm">Savills 佳定物業管理</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-100 w-full justify-center">
+                            <i data-lucide="award" class="w-5 h-5 text-amber-600"></i>
+                            <span class="font-bold text-xs sm:text-sm">Sentricon® 美國認證系統</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-100 w-full justify-center">
+                            <i data-lucide="leaf" class="w-5 h-5 text-emerald-600"></i>
+                            <span class="font-bold text-xs sm:text-sm">香港漁農署註冊除害劑</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 核心蟲害防治方案 (互動切換面板) -->
+            <section class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+                        核心專業技術
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">
+                        針對性滅蟲與白蟻根治方案
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-base">
+                        我們拒絕「治標不治本」的表面噴灑。iPEST 透過科學勘察與歐美進口環保藥餌，精準瓦解蟲害源頭。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- 左側服務選單容器 -->
+                    <div id="pest-selector-list" class="lg:col-span-5 space-y-3">
+                        <!-- 由 JS 動態渲染 -->
+                    </div>
+
+                    <!-- 右側詳細技術面板容器 -->
+                    <div id="pest-detail-panel" class="lg:col-span-7">
+                        <!-- 由 JS 動態渲染 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 服務行業領域卡片 -->
+            <section class="bg-slate-900 text-white py-16 lg:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
+                                全方位覆蓋 · 住宅及工商機構
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">
+                                為不同行業量身訂造蟲控方案
+                            </h2>
+                        </div>
+                        <p class="text-slate-400 text-sm max-w-md">
+                            不論是私人住宅、大型屋苑、學校院舍抑或食品工場，iPEST 均能配合您的營運時間與衛生標準。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 卡片 1 -->
+                        <div class="bg-slate-800/80 border border-slate-700/80 hover:border-amber-400/50 rounded-3xl p-6 sm:p-8 transition group">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-900/80 border border-emerald-700 text-amber-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i data-lucide="hotel" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">物業管理、酒店及學生宿舍</h3>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">為頂尖物業管理集團（如 JLL、Savills、Savills Guardian）制定高效蟲控方案，從源頭管理高流動性住宿環境。</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 大型屋苑公眾地方防治</span>
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 酒店客房定期預防巡檢</span>
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 學生宿舍快速應急處理</span>
+                            </div>
+                        </div>
+
+                        <!-- 卡片 2 -->
+                        <div class="bg-slate-800/80 border border-slate-700/80 hover:border-amber-400/50 rounded-3xl p-6 sm:p-8 transition group">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-900/80 border border-emerald-700 text-amber-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i data-lucide="home" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">住宅及老人院舍</h3>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">提供安全、低氣味、對兒童及寵物友善的滅蟲服務。並與 NGO 及關愛機構合作，為獨居長者提供一站式支援。</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 漁農署註冊低毒環保藥劑</span>
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 長者院舍無干擾施工</span>
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 社區關愛獨居長者計劃</span>
+                            </div>
+                        </div>
+
+                        <!-- 卡片 3 -->
+                        <div class="bg-slate-800/80 border border-slate-700/80 hover:border-amber-400/50 rounded-3xl p-6 sm:p-8 transition group">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-900/80 border border-emerald-700 text-amber-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i data-lucide="utensils" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">餐廳食肆、食品工場及工商廈</h3>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">針對食肆、貨倉及寫字樓結構特點，制定符合衛生審計標準的定期監測與預防蟲害管理方案。</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 彈性非營業時間施工</span>
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 完整蟲控紀錄及報告</span>
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ HACCP / 食安審計支援</span>
+                            </div>
+                        </div>
+
+                        <!-- 卡片 4 -->
+                        <div class="bg-slate-800/80 border border-slate-700/80 hover:border-amber-400/50 rounded-3xl p-6 sm:p-8 transition group">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-900/80 border border-emerald-700 text-amber-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i data-lucide="school" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">幼稚園、中小學及醫療診所</h3>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-5">守護學童與病人健康，嚴選通過國際安全認證之除害劑，確保校園與醫療環境潔淨無蟲。</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 假期及週末專屬工程安排</span>
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 蚊患、白蟻及操場防蟲</span>
+                                <span class="text-xs bg-slate-900/90 text-emerald-300 border border-slate-700 px-3 py-1.5 rounded-lg">✓ 低敏無刺激性配方</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 常見問題 FAQ 摺疊面板 -->
+            <section class="py-16 lg:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-extrabold text-slate-900">滅蟲與白蟻防治常見問題</h2>
+                    <p class="text-slate-500 mt-2 text-sm">解答您對藥劑安全性、Sentricon® 技術及服務流程的疑問</p>
+                </div>
+
+                <div id="faq-container" class="space-y-3">
+                    <!-- 由 JS 動態渲染 -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== 分頁 2：滅蟲及白蟻服務詳情 ==================== -->
+        <div id="tab-services" class="tab-panel hidden py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="bg-emerald-950 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <div class="max-w-3xl relative z-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
+                        iPESTHK 專業技術標準
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">
+                        香港專業滅蟲及 Sentricon® 白蟻防治服務
+                    </h1>
+                    <p class="text-emerald-100/90 mt-4 text-sm sm:text-base leading-relaxed">
+                        我們堅持「只選優質除害劑」，團隊持續於美國、歐洲等國際大藥廠搜羅最新研發、高效且對環境友善的除害劑，全部經香港漁農自然護理署註冊及批核，直接進口降低成本，為客戶提供高性價比的專業蟲控工程。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sentricon 專題亮點 -->
+            <div class="bg-gradient-to-r from-amber-50 to-emerald-50 border border-amber-200/80 rounded-3xl p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-amber-500 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full">
+                            <i data-lucide="award" class="w-4 h-4"></i> 全球第一白蟻防治品牌 · iPEST 認證團隊
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            Sentricon® 白蟻餌劑系統：無需鑽孔、連根拔起
+                        </h2>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            白蟻可長期隱藏於木地板、門框及牆身潮濕位置，發現時往往已造成嚴重結構損害。iPEST 團隊獲美國 Sentricon® 官方認證，採用科學餌劑系統誘使工蟻將藥餌帶回巢穴餵哺蟻后，徹底消滅整個地底白蟻群體。
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                                <p class="font-extrabold text-emerald-900 text-sm">60+ 項科學研究</p>
+                                <p class="text-xs text-slate-500 mt-1">超過 30 項獨立學術研究實證滅巢效能</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                                <p class="font-extrabold text-emerald-900 text-sm">美國 EPA 環保大獎</p>
+                                <p class="text-xs text-slate-500 mt-1">榮獲總統綠色化學挑戰獎，安全低毒</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                                <p class="font-extrabold text-emerald-900 text-sm">自由女神像指定採用</p>
+                                <p class="text-xs text-slate-500 mt-1">自 1996 年起守護世界級歷史地標</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-lg text-slate-900">白蟻防治標準流程</h3>
+                        <ol class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-emerald-900 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                                <span>專業儀器勘察白蟻活動跡象與濕度</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-emerald-900 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                                <span>安裝 Sentricon® 地上或地下餌站</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-emerald-900 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                                <span>定期監察食餌進度直至全巢瓦解</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-emerald-900 text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                                <span>長效預防性監測，杜絕外來白蟻入侵</span>
+                            </li>
+                        </ol>
+                        <button onclick="navigateTo('contact')" class="w-full bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold py-3 rounded-xl text-sm transition">
+                            預約專業白蟻檢查
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 全部服務網格容器 -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 由 JS 動態渲染 -->
+            </div>
+        </div>
+
+        <!-- ==================== 分頁 3：關於貓頭鷹與社區關愛 ==================== -->
+        <div id="tab-about" class="tab-panel hidden py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-xs">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+                        關於 iPEST 貓頭鷹滅蟲有限公司
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        以客為本，以社區為中心，<br />用專業回饋社群
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <strong>貓頭鷹滅蟲有限公司 (iPEST Hong Kong Limited)</strong> 成立於 2018 年，扎根香港，以提供「高效能、可信賴、高性價比」的蟲控服務為宗旨。短短數年間贏盡住宅及工商客戶信任與高度口碑。
+                    </p>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        我們深信企業成長與社區共融密不可分。iPEST 積極為弱勢社群提供在職培訓及本地就業機會，賦能轉型、成就才能；並定期與不同 NGO 及關愛機構合作，協助飽受蟲害煎熬的獨居長者及基層家庭，實踐<strong>「無蟲家園，關愛同行」</strong>的企業使命。
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                    <div class="bg-emerald-950 text-white p-6 rounded-2xl space-y-2">
+                        <i data-lucide="heart-handshake" class="w-8 h-8 text-amber-400"></i>
+                        <h3 class="font-bold text-lg">關愛獨居長者與弱勢社群</h3>
+                        <p class="text-xs text-emerald-200 leading-relaxed">
+                            與香港多間社福機構及 NGO 緊密合作，提供從上門評估到徹底根治床蝨及蟲害的「一站式」社區支援。
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 p-6 rounded-2xl space-y-2">
+                        <i data-lucide="users" class="w-8 h-8 text-emerald-800"></i>
+                        <h3 class="font-bold text-lg text-slate-900">支持本地就業與專業培訓</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            扎根香港，培育本地年輕人及轉型人士成為持牌專業蟲控技術專員，定期舉辦社區衛生防蟲講座。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 分頁 4：聯絡及免費報價 ==================== -->
+        <div id="tab-contact" class="tab-panel hidden py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 左側聯絡資訊 -->
+                <div class="lg:col-span-5 bg-emerald-950 text-white rounded-3xl p-8 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
+                                立即聯絡我們
+                            </span>
+                            <h1 class="text-3xl font-extrabold mt-2">預約滅蟲檢查及報價</h1>
+                            <p class="text-emerald-200 text-sm mt-2 leading-relaxed">
+                                歡迎住宅、學校、物業管理、酒店、餐廳及工商客戶查詢。您亦可透過 WhatsApp 傳送現場蟲害照片，獲取更快捷精準的評估。
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 pt-2">
+                            <a href="tel:39559788" class="flex items-center gap-4 p-4 rounded-2xl bg-white/10 hover:bg-white/15 transition">
+                                <div class="w-11 h-11 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-emerald-300">24小時查詢熱線</p>
+                                    <p class="text-lg font-extrabold">+852 3955 9788</p>
+                                </div>
+                            </a>
+
+                            <a href="https://wa.me/85263018659" target="_blank" rel="noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-emerald-600/30 border border-emerald-500/40 hover:bg-emerald-600/40 transition">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-emerald-200">WhatsApp 特快報價專線</p>
+                                    <p class="text-lg font-extrabold">6301 8659</p>
+                                </div>
+                            </a>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5">
+                                <i data-lucide="mail" class="w-5 h-5 text-amber-400 shrink-0 mt-1"></i>
+                                <div>
+                                    <p class="text-xs text-emerald-300">電郵查詢</p>
+                                    <p class="text-sm font-semibold">info1@ipesthk.com / admin@ipesthk.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-amber-400 shrink-0 mt-1"></i>
+                                <div>
+                                    <p class="text-xs text-emerald-300">香港辦事處地址</p>
+                                    <p class="text-sm font-semibold leading-relaxed">新界沙田坳背灣街2-12號威力工業中心LG 威力創意廣場A35 舖</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 text-xs text-emerald-300 flex items-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+                        <span>服務覆蓋全港九新界及離島 · 支援夜間及假日商業施工</span>
+                    </div>
+                </div>
+
+                <!-- 右側詳細預約表單 -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-8 shadow-xs">
+                    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">填寫線上查詢表格</h2>
+                    <p class="text-sm text-slate-500 mb-6">
+                        填妥以下資料，我們的專業滅蟲顧問將盡快為您提供度身訂造的防治方案與報價。
+                    </p>
+
+                    <div id="contact-quote-success" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center space-y-3">
+                        <i data-lucide="check-circle-2" class="w-14 h-14 text-emerald-600 mx-auto"></i>
+                        <h3 class="text-xl font-extrabold text-emerald-950">感謝您的查詢！</h3>
+                        <p class="text-sm text-emerald-800 max-w-md mx-auto">
+                            我們已收到您的服務需求，專員將於最短時間內與您聯絡。如需即時協助，歡迎致電 +852 3955 9788。
+                        </p>
+                    </div>
+
+                    <form id="contact-quote-form" onsubmit="handleFormSubmit(event, 'contact-quote-form', 'contact-quote-success')" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">聯絡人姓名 / 公司名稱 *</label>
+                                <input type="text" required placeholder="請輸入姓名或機構名稱" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">聯絡電話 / WhatsApp *</label>
+                                <input type="tel" required placeholder="請輸入聯絡電話" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">場所類別</label>
+                                <select class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                    <option>住宅 / 村屋 / 別墅</option>
+                                    <option>餐廳食肆 / 食品工場</option>
+                                    <option>物業管理 / 商廈 / 貨倉</option>
+                                    <option>學校 / 幼稚園 / 宿舍</option>
+                                    <option>老人院舍 / 診所 / 酒店</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">所需服務</label>
+                                <select id="contact-pest-select" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                    <option value="白蟻防治 (Sentricon®)">白蟻防治 (Sentricon®)</option>
+                                    <option value="床蝨 (木蝨) 滅治">床蝨 (木蝨) 滅治</option>
+                                    <option value="曱甴 (蟑螂) 根治">曱甴 (蟑螂) 根治</option>
+                                    <option value="老鼠防治及防鼠工程">老鼠防治及防鼠工程</option>
+                                    <option value="商業定期蟲控保養合約">商業定期蟲控保養合約</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">單位/場所面積</label>
+                                <select class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                    <option>500 呎以下</option>
+                                    <option selected>500 - 1,000 呎</option>
+                                    <option>1,000 - 3,000 呎</option>
+                                    <option>3,000 呎以上</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">蟲害情況補充說明 (選填)</label>
+                            <textarea rows="4" placeholder="請簡述發現蟲害的位置（如廚房、睡房床褥、木門框等）及地區..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-extrabold py-4 rounded-xl text-base shadow-md transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-5 h-5 text-amber-400"></i>
+                            <span>送出查詢 · 專人免費跟進</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-900 pb-20 md:pb-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <svg viewBox="0 0 64 64" fill="none" class="w-9 h-9 rounded-xl" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="64" height="64" rx="16" class="fill-emerald-900" />
+                            <path d="M32 10L50 18V32C50 43.5 42.3 52.8 32 56C21.7 52.8 14 43.5 14 32V18L32 10Z" class="fill-emerald-800 stroke-amber-400" stroke-width="2.5" />
+                            <circle cx="26.5" cy="31" r="5.5" class="fill-white" />
+                            <circle cx="37.5" cy="31" r="5.5" class="fill-white" />
+                            <circle cx="26.5" cy="31" r="2.5" class="fill-slate-900" />
+                            <circle cx="37.5" cy="31" r="2.5" class="fill-slate-900" />
+                            <path d="M32 34L29.5 38.5L32 41L34.5 38.5L32 34Z" class="fill-amber-400" />
+                        </svg>
+                        <span class="text-lg font-extrabold text-white">iPEST 貓頭鷹滅蟲</span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        貓頭鷹滅蟲有限公司 (iPEST Hong Kong Limited) 成立於 2018 年，提供香港專業滅蟲、Sentricon® 白蟻防治、床蝨、曱甴、老鼠及商業蟲害管理服務。
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-white mb-3">核心蟲控服務</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('services')" class="hover:text-amber-400 transition">• Sentricon® 美國認證白蟻防治系統</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-amber-400 transition">• 家居及酒店高溫蒸氣滅床蝨</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-amber-400 transition">• 餐廳食肆及食品工場滅曱甴滅鼠</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-amber-400 transition">• 社區關愛與獨居長者滅蟲支援</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-white mb-3">聯絡資訊</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>熱線電話：+852 3955 9788</li>
+                        <li>WhatsApp：6301 8659</li>
+                        <li>電郵：info1@ipesthk.com</li>
+                        <li>地址：新界沙田坳背灣街2-12號威力工業中心LG 威力創意廣場A35 舖</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 iPEST Hong Kong Limited 貓頭鷹滅蟲有限公司. 版權所有。</p>
+                <p>無蟲家園 · 關愛同行</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 行動裝置底部固定快捷聯絡列 -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 grid grid-cols-2 gap-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <a href="tel:39559788" class="flex items-center justify-center gap-2 bg-emerald-950 text-white py-3 rounded-xl text-sm font-bold active:scale-95 transition">
+            <i data-lucide="phone" class="w-4 h-4 text-amber-400"></i>
+            <span>致電 3955 9788</span>
+        </a>
+        <a href="https://wa.me/85263018659" target="_blank" rel="noreferrer" class="flex items-center justify-center gap-2 bg-emerald-600 text-white py-3 rounded-xl text-sm font-bold active:scale-95 transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp 報價</span>
+        </a>
+    </div>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        // 1. 專業蟲害防治資料庫
+        const PEST_SERVICES = [
+            {
+                id: 'termite',
+                title: '專業白蟻防治 (Sentricon® 系統)',
+                enTitle: 'Termite Control & Sentricon®',
+                badge: '美國 EPA 大獎技術',
+                icon: 'shield-check',
+                selectValue: '白蟻防治 (Sentricon®)',
+                shortDesc: '獲 Sentricon® 官方認證，採用全球第一白蟻餌劑系統，無需鑽孔破壞裝修，連根拔起整巢白蟻。',
+                details: [
+                    '基於超過 60 項科學研究及 30 項獨立研究支持',
+                    '美國自由女神像自 1996 年起指定使用之環保滅白蟻系統',
+                    '榮獲美國環保署 Presidential Green Chemistry Challenge Award',
+                    '紅外線熱成像及微波探測儀精準追蹤隱蔽蟻路'
+                ],
+                target: '村屋別墅、住宅大廈、古蹟、學校及木結構建築'
+            },
+            {
+                id: 'bedbug',
+                title: '徹底滅床蝨 (木蝨) 方案',
+                enTitle: 'Bed Bug Eradication',
+                badge: '高溫蒸氣 + 長效藥餌',
+                icon: 'bug',
+                selectValue: '床蝨 (木蝨) 滅治',
+                shortDesc: '針對床褥、床架縫隙及牆腳線隱藏蝨卵，結合 180°C 乾蒸氣高溫物理滅殺與漁農署註冊低毒殘留藥劑。',
+                details: [
+                    '雙重物理高溫 + 歐美進口除害劑，即時擊殺成蟲並阻斷蟲卵孵化',
+                    '無刺鼻氣味，對兒童、長者及家庭寵物高度友善',
+                    '提供床蝨防患建議及後續跟進檢查服務'
+                ],
+                target: '家居睡房、酒店客房、學生宿舍及老人院舍'
+            },
+            {
+                id: 'cockroach',
+                title: '全方位滅曱甴 (蟑螂) 工程',
+                enTitle: 'Cockroach Management',
+                badge: '連鎖滅巢凝膠',
+                icon: 'sparkles',
+                selectValue: '曱甴 (蟑螂) 根治',
+                shortDesc: '針對德國小蠊及美洲大蠊，採用歐美大廠進口特效滅蟑凝膠及滯留噴灑，引發「連鎖傳染」全巢瓦解。',
+                details: [
+                    '藥餌施放於廚櫃鉸位、電器後方等隱蔽處，不影響日常營業',
+                    '符合食環署及食物安全標準，特別適合食肆及食品工場',
+                    '定期監測及預防性蟲控保養計劃'
+                ],
+                target: '餐廳食肆、食品工場、家居廚房及商業大廈'
+            },
+            {
+                id: 'rodent',
+                title: '商業及家居防鼠滅鼠',
+                enTitle: 'Rodent Control & Proofing',
+                badge: '源頭防鼠封堵',
+                icon: 'search',
+                selectValue: '老鼠防治及防鼠工程',
+                shortDesc: '結合環境勘察、鼠道追蹤、安全餌站及防鼠結構封堵建議，從源頭截斷老鼠入侵路徑。',
+                details: [
+                    '採用防兒童及非目標動物誤觸之安全鎖匙鼠餌盒',
+                    '全面排查假天花、冷氣喉管及後巷排水渠口漏洞',
+                    '提供詳細蟲害風險評估報告，支援物業管理及審計要求'
+                ],
+                target: '物業管理、貨倉物流、商場、街市及地下商舖'
+            }
+        ];
+
+        // 2. 常見問題 FAQ 資料庫
+        const FAQS = [
+            {
+                q: '滅蟲藥劑對家中的小朋友、孕婦及貓狗寵物安全嗎？',
+                a: '絕對安全。iPEST 團隊一絲不苟地從美國、歐洲大藥廠直接進口最新世代的環保除害劑，全部均經香港漁農自然護理署註冊及批核。施工時我們會採用精準點施及低氣味配方，施工後通風片刻即可正常生活。'
+            },
+            {
+                q: '什麼是 Sentricon® 白蟻防治系統？與傳統鑽孔灌藥有何分別？',
+                a: 'Sentricon® 是全球第一的白蟻餌劑系統，曾獲美國環保署綠色化學大獎，連美國自由女神像亦自 1996 年起採用。與傳統在地板牆身鑽孔灌注大量化學藥水不同，Sentricon® 透過白蟻工蟻將專用餌劑帶回地底巢穴餵哺蟻后，無需破壞家居裝修，即可徹底消滅整個白蟻群體並提供長期監測防護。'
+            },
+            {
+                q: '商業客戶（如餐廳、物業管理、學校）是否提供定期合約及報告？',
+                a: '是的。我們服務眾多知名物業管理公司（如 JLL、Savills）、學校、老人院及餐飲集團。我們會為商業客戶度身訂造月度或季度定期蟲控保養計劃，每次服務後均會提供詳細的施工紀錄與蟲害趨勢分析報告。'
+            },
+            {
+                q: '最快可以何時安排師傅上門檢查或報價？',
+                a: '我們提供特快上門勘察及報價服務。歡迎隨時致電熱線 3955 9788 或透過 WhatsApp 6301 8659 傳送現場照片，我們的專業蟲控顧問會即時為您初步評估並安排師傅上門。'
+            }
+        ];
+
+        let selectedPestId = 'termite';
+        let openFaqIdx = 0;
+
+        // 初始化頁面
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPestSelector();
+            renderPestDetail();
+            renderServicesGrid();
+            renderFaqs();
+            lucide.createIcons();
+        });
+
+        // 分頁切換功能
+        function navigateTo(tabId) {
+            // 隱藏所有分頁
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // 顯示目標分頁
+            const targetPanel = document.getElementById(`tab-${tabId}`);
+            if (targetPanel) targetPanel.classList.remove('hidden');
+
+            // 更新桌面版導航按鈕樣式
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-900 text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-emerald-900 hover:bg-emerald-50';
+                }
+            });
+
+            // 更新手機版導航按鈕樣式
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition bg-emerald-900 text-white';
+                } else {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition text-slate-700 hover:bg-emerald-50';
+                }
+            });
+
+            // 關閉手機選單並滾動至頂部
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // 手機版漢堡選單切換
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                iconMenu.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                closeMobileMenu();
+            }
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('icon-menu').classList.remove('hidden');
+            document.getElementById('icon-close').classList.add('hidden');
+        }
+
+        // 渲染首頁左側蟲害選單
+        function renderPestSelector() {
+            const container = document.getElementById('pest-selector-list');
+            container.innerHTML = PEST_SERVICES.map(service => {
+                const isSelected = service.id === selectedPestId;
+                return `
+                    <button onclick="selectPest('${service.id}')" class="w-full text-left p-5 rounded-2xl border transition-all flex items-start gap-4 ${
+                        isSelected
+                        ? 'bg-emerald-900 text-white border-emerald-900 shadow-lg'
+                        : 'bg-white text-slate-800 border-slate-200 hover:border-emerald-400'
+                    }">
+                        <div class="p-3 rounded-xl shrink-0 ${
+                            isSelected ? 'bg-amber-400 text-emerald-950' : 'bg-emerald-50 text-emerald-700'
+                        }">
+                            <i data-lucide="${service.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg">${service.title}</h3>
+                            <p class="text-xs mt-1 line-clamp-2 ${isSelected ? 'text-emerald-100' : 'text-slate-500'}">
+                                ${service.shortDesc}
+                            </p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 渲染首頁右側蟲害詳細技術面板
+        function renderPestDetail() {
+            const current = PEST_SERVICES.find(s => s.id === selectedPestId) || PEST_SERVICES[0];
+            const container = document.getElementById('pest-detail-panel');
+
+            const detailsList = current.details.map((detail, index) => `
+                <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-100 text-sm text-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        ${index + 1}
+                    </span>
+                    <span>${detail}</span>
+                </li>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm h-full flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                                    <i data-lucide="${current.icon}" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-md">
+                                        ${current.badge}
+                                    </span>
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+                                        ${current.title}
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-600 mt-5 leading-relaxed text-sm sm:text-base">
+                            ${current.shortDesc}
+                        </p>
+
+                        <div class="mt-6">
+                            <h4 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                                <span>技術優勢與施工標準：</span>
+                            </h4>
+                            <ul class="space-y-3">
+                                ${detailsList}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="text-xs text-slate-500">
+                            <strong class="text-slate-700">適用場所：</strong>
+                            ${current.target}
+                        </div>
+                        <button onclick="inquireService('${current.selectValue}')" class="bg-emerald-900 hover:bg-emerald-800 text-white px-5 py-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 shrink-0">
+                            <span>查詢此項服務</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-amber-400"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectPest(id) {
+            selectedPestId = id;
+            renderPestSelector();
+            renderPestDetail();
+            lucide.createIcons();
+        }
+
+        // 點擊特定服務按鈕跳轉至聯絡頁面並預選服務項目
+        function inquireService(serviceValue) {
+            const selectEl = document.getElementById('contact-pest-select');
+            if (selectEl) {
+                selectEl.value = serviceValue;
+            }
+            navigateTo('contact');
+        }
+
+        // 渲染「服務詳情分頁」的全部服務網格
+        function renderServicesGrid() {
+            const container = document.getElementById('services-grid');
+            container.innerHTML = PEST_SERVICES.map(srv => `
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center">
+                                <i data-lucide="${srv.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
+                                ${srv.badge}
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">${srv.title}</h3>
+                        <p class="text-xs text-slate-400 font-medium mb-3">${srv.enTitle}</p>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">${srv.shortDesc}</p>
+                        <ul class="space-y-2 mb-6">
+                            ${srv.details.map(d => `
+                                <li class="text-xs sm:text-sm text-slate-700 flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                    <span>${d}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <button onclick="inquireService('${srv.selectValue}')" class="w-full py-3 rounded-xl border-2 border-emerald-900 text-emerald-900 hover:bg-emerald-900 hover:text-white font-bold text-sm transition">
+                        立即索取此服務報價
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // 渲染 FAQ 摺疊面板
+        function renderFaqs() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = FAQS.map((faq, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return `
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
+                        <button onclick="toggleFaq(${idx})" class="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-bold text-slate-800 hover:bg-slate-50 transition">
+                            <span class="text-sm sm:text-base">${faq.q}</span>
+                            <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-5 h-5 ${isOpen ? 'text-emerald-700' : 'text-slate-400'} shrink-0"></i>
+                        </button>
+                        ${isOpen ? `
+                            <div class="px-6 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                                ${faq.a}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleFaq(idx) {
+            openFaqIdx = (openFaqIdx === idx) ? -1 : idx;
+            renderFaqs();
+            lucide.createIcons();
+        }
+
+        // 處理報價表單提交
+        function handleFormSubmit(event, formId, successId) {
+            event.preventDefault();
+            const formEl = document.getElementById(formId);
+            const successEl = document.getElementById(successId);
+
+            formEl.classList.add('hidden');
+            successEl.classList.remove('hidden');
+            lucide.createIcons();
+
+            setTimeout(() => {
+                formEl.reset();
+                successEl.classList.add('hidden');
+                formEl.classList.remove('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
